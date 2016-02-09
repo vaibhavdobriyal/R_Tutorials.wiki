@@ -31,6 +31,7 @@ You can also run the above as a code block
 This is the bare bone basics
 Start exploring more
 
+http://blog.echen.me/2012/01/17/quick-introduction-to-ggplot2/
 http://www.noamross.net/blog/2012/10/5/ggplot-introduction.html
 
 
