@@ -18,10 +18,11 @@ Data set is mssleep and on x axis we have bodywt and on y sleep_total
 The above line assumes that you are using defaults to generate aesthetics
 Let us bring in labels
    
-   a <- a + xlab("Body Weight") + ylab("Total Hours Slept") + ggtitle("Sleep Data plot")
-   a
+    a <- a + xlab("Body Weight") + ylab("Total Hours Slept") + ggtitle("Sleep Data plot")
+    a
 
 You can also run the above as a code block
+
     a <- ggplot(data = msleep, aes(x = bodywt, y = sleep_total))
     a <- a + geom_point()
     a <- a + xlab("Body Weight") + ylab("Total Hours Slept") + ggtitle("Sleep Data plot")
