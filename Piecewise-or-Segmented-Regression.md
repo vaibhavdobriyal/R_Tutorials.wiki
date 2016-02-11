@@ -1,11 +1,11 @@
 # Example
 Play with the following code in R Studio 
 
-        #just some clean up
+        ###############################just some clean up
 	rm(list=ls())
 	set.seed(42)
 
-	############################## Data Prepartaion Started ################################
+	############################## Data Preparation Started ################################
 	#loading data
 	#this sample only had data for one site and includes temperature and usage
 	dat <- read.table("334_13_temperatureData.csv", header=TRUE, sep=",", stringsAsFactors = FALSE)
