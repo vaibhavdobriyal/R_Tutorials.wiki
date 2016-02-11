@@ -1,7 +1,7 @@
 # Example
 Play with the following code in R Studio 
-
-        ###############################just some clean up
+    
+    ###############################just some clean up
 	rm(list=ls())
 	set.seed(42)
 
