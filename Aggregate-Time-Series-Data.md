@@ -1,18 +1,7 @@
-Following sample input data
+Example showing aggregation of data on time dimension.
 
-          utcTimestamp  start end usage reading_interval status meterID alarm is_imputed localAcquisitionTime
-1 2015-11-12T00:00:00Z +00:00   0  3558               15    192 334_101    NA      false 2015-11-12T00:00:00Z
-2 2015-11-12T00:15:00Z +00:00   0  4048               15    192 334_101    NA      false 2015-11-12T00:15:00Z
-3 2015-11-12T00:30:00Z +00:00   0  3609               15    192 334_101    NA      false 2015-11-12T00:30:00Z
-4 2015-11-12T00:45:00Z +00:00   0  3706               15    192 334_101    NA      false 2015-11-12T00:45:00Z
-5 2015-11-12T01:00:00Z +00:00   0  3867               15    192 334_101    NA      false 2015-11-12T01:00:00Z
-6 2015-11-12T01:15:00Z +00:00   0  3000               15    192 334_101    NA      false 2015-11-12T01:15:00Z
 
-Needs to be aggregated based on the last value
-
-Here you go
-
-> names(dat) <- c("utcTimestamp","start", "end", "usage","reading_interval", "status", "meterID", "alarm","is_imputed" ,"localAcquisitionTime")
+    > names(dat) <- c("utcTimestamp","start", "end", "usage","reading_interval", "status", "meterID", "alarm","is_imputed" ,"localAcquisitionTime")
 	> head(dat)
 	          utcTimestamp  start end usage reading_interval status meterID alarm is_imputed localAcquisitionTime
 	1 2015-11-12T00:00:00Z +00:00   0  3558               15    192 334_101    NA      false 2015-11-12T00:00:00Z
