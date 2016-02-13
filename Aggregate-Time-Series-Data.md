@@ -38,4 +38,4 @@ Example showing aggregation of data on time dimension.
 	2014-10-27 01:50:00 28176
 	2014-10-27 02:20:00 27271
 	2014-10-27 02:50:00 27560
-	> 
+	> dat30min <- (data.frame(localDateTime=index(dat.xts30mins), coredata(dat.xts30mins)))
