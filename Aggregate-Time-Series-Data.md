@@ -39,3 +39,52 @@ Example showing aggregation of data on time dimension.
 	2014-10-27 02:20:00 27271
 	2014-10-27 02:50:00 27560
 	> dat30min <- (data.frame(localDateTime=index(dat.xts30mins), coredata(dat.xts30mins)))
+
+## Aggregating on two dimension
+Ran into another issue when the logic of algo changed and required aggregation for every meter and date.
+
+    for (i in  1: nrow(meterIDList))
+    {
+      subsetDf <- subset(dat[,c("meterID","localDateTime","usage")],meterID==meterIDList[i,])
+      subsetDf <- subsetDf[,c("localDateTime","usage")]
+      subsetDf$localDateTime <- strptime(subsetDf$localDateTime,format = "%Y-%m-%dT%H:%M:%SZ")
+      #converting to XTS object
+      subset_xts <- xts(x = subsetDf[, c("usage")], order.by = subsetDf[, "localDateTime"])
+      names(subset_xts) <- c("usage")
+      #defining the level to aggregate - 30 minutes in our case
+      ep <- endpoints(subset_xts, "minutes", 30)
+      #finally performing the aggregation
+      subset_xts_30agg <- period.apply(subset_xts,ep,sum,na.rm=T)
+      
+      #converting back to dataframe from timeseries
+      subset_dat30min <- (data.frame(localDateTime=index(subset_xts_30agg), coredata(subset_xts_30agg)))
+      subset_dat30min$meterID=meterIDList[i,]
+      
+      #adding to the datframe with data for all meters -> contains meterID, usage and localtime
+      aggregated_dat <- rbind(aggregated_dat,subset_dat30min)
+    }
+
+
+### Sample input data
+                localDateTime usage meterID
+    2015-10-01T00:00:00Z     4  334_20
+    2015-10-01T00:15:00Z  4330  334_20
+    2015-10-01T00:30:00Z  4465  334_20
+    2015-10-01T00:45:00Z  5404  334_20
+    2015-10-01T01:00:00Z  5577  334_20
+    2015-10-01T01:15:00Z  5134  334_20
+    2015-10-01T01:30:00Z  4857  334_20
+    2015-10-01T01:45:00Z  4859  334_20
+    2015-10-01T02:00:00Z  4946  334_20
+    2015-10-01T02:15:00Z  5182  334_20
+    2015-10-01T02:30:00Z  5388  334_20
+
+### Sample Output data
+
+    2015-10-01 00:15:00  4334
+    2015-10-01 00:45:00  9869
+    2015-10-01 01:15:00 10711
+    2015-10-01 01:45:00  9716
+    2015-10-01 02:15:00 10128
+
+Not a very clean solution but it works. Definitely there will be a better way of doing this - faster and efficient
