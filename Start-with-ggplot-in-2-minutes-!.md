@@ -34,4 +34,16 @@ Start exploring more
 http://blog.echen.me/2012/01/17/quick-introduction-to-ggplot2/
 http://www.noamross.net/blog/2012/10/5/ggplot-introduction.html
 
+## Requirement: Group the plot by localDate and MeterID
+Input Data include data for each meter, for a date and time and the usage value.
 
+    plot <- ggplot(aes(y = scaled_usage , x = strTime, group =key), data = subset(p, usage != 0)) + 
+      geom_line(aes(y = scaled_usage , x = strTime,colour=meterID),alpha=0.1) +
+      #geom_point(alpha=0.01)+
+      theme_bw(16) + 
+      ggtitle("Usage vs. Time of Reading")+
+      scale_size_area() + 
+      xlab("Local Time") +
+      ylab("Usage") + theme(legend.position = "top") #+ facet_grid(.~meterID)
+
+   plot
