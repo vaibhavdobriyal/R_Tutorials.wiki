@@ -46,3 +46,7 @@ Input Data include data for each meter, for a date and time and the usage value.
       xlab("Local Time") +
       ylab("Usage") + theme(legend.position = "top") #+ facet_grid(.~meterID)
     plot
+
+We tried by specifying the localDate as group but the graph was not clean and there was no way to add two column in grouping. The easy hack was to create one more column.
+
+    p$key <- paste0(p$localDate,p$meterID)
