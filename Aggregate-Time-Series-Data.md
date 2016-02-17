@@ -1,5 +1,6 @@
 This is complicated since we are talking about a time series related aggregation.
 Please explore if you can use aggregate, apply,lapply or sapply before going into loops.
+By the way if you are proficient with SQL then sqldf may be your friend also !
 
 Interesting article on loops https://www.datacamp.com/community/tutorials/tutorial-on-loops-in-r  
 
