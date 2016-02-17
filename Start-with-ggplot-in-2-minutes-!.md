@@ -45,4 +45,4 @@ Input Data include data for each meter, for a date and time and the usage value.
       scale_size_area() + 
       xlab("Local Time") +
       ylab("Usage") + theme(legend.position = "top") #+ facet_grid(.~meterID)
-   plot
+    plot
