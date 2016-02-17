@@ -1,3 +1,8 @@
+This is complicated since we are talking about a time series related aggregation.
+Please explore if you can use aggregate, apply,lapply or sapply before going into loops.
+
+Interesting article on loops https://www.datacamp.com/community/tutorials/tutorial-on-loops-in-r  
+
 Example showing aggregation of data on time dimension.
 
 
